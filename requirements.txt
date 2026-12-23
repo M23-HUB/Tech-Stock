@@ -4,3 +4,6 @@ serpapi>=1.2.0
 twelvedata>=1.4.0
 python-dotenv>=0.19.0
 pyfabricops>=0.8.1
+
+streamlit>=1.40
+plotly>=5.0

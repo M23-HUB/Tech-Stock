@@ -21,7 +21,7 @@ STOCKS = {
     "AMZN": "AMAZON.COM, INC. (XMAS:AMZN)",
     "BABA": "Alibaba Group Holding Limited (XMAS:BABA)",
     "CRM": "SALESFORCE, INC. (XMAS:CRM)",
-    "FB": "Meta Platforms, Inc. (XMAS:FB)",
+    "META": "Meta Platforms, Inc. (XNAS:META)",
     "GOOG": "ALPHABET INC. (XMAS:GOOG)",
     "INTC": "INTEL CORPORATION (XMAS:INTC)",
     "MSFT": "MICROSOFT CORPORATION (XMAS:MSFT)",
