@@ -28,11 +28,10 @@ ABOUT_FIXES = {
 
 st.set_page_config(page_title="Tech Stock Dashboard", layout="wide")
 
-# Soft card background, as in Background.svg
+# Soft card background. See-through greys work in both light and dark mode.
 st.markdown("""<style>
-.stApp { background: #ffffff; }
-.block-container { background: linear-gradient(#f2f2f2, #ffffff); border-radius: 36px;
-    box-shadow: 0 4px 18px rgba(0,0,0,.35); max-width: 1200px;
+.block-container { background: linear-gradient(rgba(128,128,128,.10), rgba(128,128,128,.02));
+    border-radius: 36px; box-shadow: 0 4px 18px rgba(0,0,0,.35); max-width: 1200px;
     margin-top: 3.5rem; margin-bottom: 1.5rem; padding: 1.5rem 2rem 2rem; }
 </style>""", unsafe_allow_html=True)
 
@@ -42,7 +41,9 @@ def icon(filename, label):
     path = HERE / filename
     if not path.exists():
         return label
-    data = base64.b64encode(path.read_bytes()).decode()
+    # Grey instead of black, so the icon shows on light and dark backgrounds
+    svg = path.read_bytes().replace(b"#000000", b"#808a94")
+    data = base64.b64encode(svg).decode()
     return f"![{label}](data:image/svg+xml;base64,{data}) {label}"
 
 
@@ -140,8 +141,8 @@ with tab_price:
 
     if chart == "Mountain":
         fig = go.Figure(go.Scatter(x=view["Date"], y=view["Close"], mode="lines",
-                                   fill="tozeroy", line_color="#1f4e79",
-                                   fillcolor="rgba(31,78,121,.2)", name="Close"))
+                                   fill="tozeroy", line_color="#3d85c6",
+                                   fillcolor="rgba(61,133,198,.25)", name="Close"))
         low, high = view["Close"].min(), view["Close"].max()
         pad = (high - low) * 0.08 or 1
         fig.update_yaxes(range=[max(low - pad, 0), high + pad])
